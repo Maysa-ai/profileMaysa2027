@@ -1,0 +1,245 @@
+/* Airy & Modern palette — background-only refinement.
+   Existing typography, text colours, teal/coral accents and layout remain unchanged. */
+:root {
+  --canvas: #F4F7FB;
+  --ivory: #FFFFFF;
+  --sage: #E9F1F6;
+  --line: #DCE5EC;
+}
+
+html,
+body {
+  background: #F4F7FB;
+}
+
+.page {
+  background: #FFFFFF;
+}
+
+nav.site {
+  background: rgba(255, 255, 255, .96);
+  border-bottom-color: #E2EAF0;
+}
+
+.hero,
+.page > .hero {
+  background: #FFFFFF;
+}
+
+.organisations {
+  background: #E9F1F6;
+  border-top-color: #DCE5EC;
+  border-bottom-color: #DCE5EC;
+}
+
+.contributions-section,
+.page > section#parcours {
+  background: #FFFFFF;
+}
+
+.expertise-section {
+  background: #F4F7FB;
+}
+
+.personal-section {
+  background: #E9F1F6;
+}
+
+.articles-section {
+  background: #FFFFFF;
+}
+
+.contact-section {
+  background: #E9F1F6;
+}
+
+.contact-panel {
+  background: #FFFFFF;
+  border-color: #DCE5EC;
+}
+
+/* Keep the existing dark green Mon approche chapter and navy footer as anchors. */
+.method-section {
+  background: #172F35;
+}
+
+.footer {
+  background: #17233B;
+}
+
+/* Existing continuous marquee retained; only logo scale and spacing are refined. */
+.logo-gallery-viewport {
+  --logo-gap: 20px;
+}
+
+.logo-strip.logo-track .logo-item {
+  height: 68px;
+}
+
+.logo-strip.logo-track .logo-item img {
+  max-height: 44px;
+}
+
+.logo-strip.logo-track .logo-item[aria-label="Danone"] img {
+  max-height: 52px;
+  max-width: 62px;
+}
+
+.logo-strip.logo-track .logo-item[aria-label="Pineapple Beatbox"] img {
+  max-height: 50px;
+}
+
+@media (max-width: 640px) {
+  .logo-gallery-viewport {
+    --logo-gap: 16px;
+  }
+
+  .logo-strip.logo-track .logo-item {
+    height: 60px;
+  }
+
+  .logo-strip.logo-track .logo-item img {
+    max-height: 38px;
+  }
+
+  .logo-strip.logo-track .logo-item[aria-label="Danone"] img {
+    max-height: 44px;
+    max-width: 52px;
+  }
+}
+
+/* Match the page's explicitly targeted sections after legacy homepage rules. */
+.page > .expertise-section {
+  background: #F4F7FB !important;
+}
+
+.page > .personal-section {
+  background: #E9F1F6 !important;
+}
+
+#contact {
+  background: #E9F1F6 !important;
+}
+
+
+/* Header refinement — frosted glass, active section and CV action.
+   Intentionally scoped to the main portfolio navigation only. */
+nav.site {
+  position: sticky !important;
+  top: 0;
+  z-index: 1000;
+  padding: 14px 0;
+  background: rgba(244, 247, 251, .86) !important;
+  border-bottom: 1px solid rgba(220, 229, 236, .82) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+  transition: background .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+nav.site.is-scrolled {
+  background: rgba(244, 247, 251, .94) !important;
+  border-bottom-color: rgba(210, 222, 232, .95) !important;
+  box-shadow: 0 8px 24px rgba(23, 35, 59, .07);
+}
+
+nav.site .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+nav.site .site-name {
+  flex: 0 0 auto;
+  font: 800 21px "Manrope", sans-serif;
+  letter-spacing: -.07em;
+  color: #17233B;
+}
+
+nav.site .site-name span {
+  color: #E56B4E;
+}
+
+nav.site .links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(13px, 1.8vw, 25px);
+  min-width: 0;
+}
+
+nav.site .links a {
+  margin: 0;
+  padding: 7px 0 6px;
+  color: #737A82;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .18s ease, border-color .18s ease;
+}
+
+nav.site .links a:hover,
+nav.site .links a[aria-current="location"] {
+  color: #147F80;
+  border-bottom-color: #147F80;
+}
+
+nav.site .nav-cv {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid #147F80;
+  border-radius: 5px;
+  background: #147F80;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  white-space: nowrap;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+nav.site .nav-cv:hover {
+  background: #17233B;
+  border-color: #17233B;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  nav.site .inner { gap: 14px; }
+  nav.site .links { gap: 13px; }
+  nav.site .links a { font-size: 8px; letter-spacing: .07em; }
+  nav.site .nav-cv { padding: 0 12px; }
+}
+
+@media (max-width: 760px) {
+  nav.site { padding: 12px 0; }
+  nav.site .inner {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  nav.site .links {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 0 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav.site .links::-webkit-scrollbar { display: none; }
+  nav.site .links a { font-size: 8px; }
+  nav.site .nav-cv { margin-left: auto; min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav.site, nav.site * { transition: none !important; }
+}

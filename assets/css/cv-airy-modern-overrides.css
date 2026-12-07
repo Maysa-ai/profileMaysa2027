@@ -1,0 +1,18 @@
+/* Airy & Modern CV canvas and paper surfaces. Print output remains white. */
+:root {
+  --canvas: #F4F7FB;
+  --ivory: #FFFFFF;
+  --sage: #E9F1F6;
+  --line: #DCE5EC;
+}
+
+@media screen {
+  html,
+  body {
+    background: #F4F7FB !important;
+  }
+
+  .sheet {
+    background: #FFFFFF;
+  }
+}

@@ -1,0 +1,42 @@
+/* Add these rules after your existing logo-strip styles.
+   They reduce the visible logo footprint to roughly half the previous size. */
+.logo-strip {
+  justify-content: center;
+  gap: 18px 22px;
+}
+.logo-strip .logo-item {
+  flex: 0 1 95px;
+  min-width: 70px;
+  max-width: 95px;
+  height: 38px;
+}
+.logo-strip .logo-item img {
+  max-width: 100%;
+  max-height: 29px;
+  object-fit: contain;
+}
+.logo-strip .logo-item[aria-label="Danone"] img {
+  max-width: 38px;
+  max-height: 34px;
+}
+.logo-strip .logo-item[aria-label="Pineapple Beatbox"] img {
+  max-height: 34px;
+}
+@media (max-width: 640px) {
+  .logo-strip {
+    gap: 14px 16px;
+  }
+  .logo-strip .logo-item {
+    flex: 0 1 76px;
+    max-width: 76px;
+    min-width: 60px;
+    height: 34px;
+  }
+  .logo-strip .logo-item img {
+    max-height: 26px;
+  }
+  .logo-strip .logo-item[aria-label="Danone"] img {
+    max-height: 30px;
+    max-width: 34px;
+  }
+}

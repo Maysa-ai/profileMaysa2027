@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta content="light only" name="color-scheme" />
+  <meta content="#F4F7FB" name="theme-color" />
+  <title>Maysa Aiman — Transformation digitale, adoption de l’IA &amp; conduite du changement</title>
+  <meta
+    content="Maysa Aiman, professionnelle du numérique et entrepreneure : transformation digitale, adoption de l’IA, conduite du changement, formation et accompagnement des équipes."
+    name="description" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link href="assets/css/tokens.css" rel="stylesheet" />
+  <link href="assets/css/home.css" rel="stylesheet" />
+  <link href="assets/css/portfolio-refresh.css" rel="stylesheet" />
+
+  <style id="portfolio-logo-overrides">
+    .logo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px 30px;
+    }
+
+    .logo-strip .logo-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 1 120px;
+      min-width: 100px;
+      max-width: 190px;
+      height: 76px;
+      text-decoration: none;
+    }
+
+    .logo-strip .logo-item img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .logo-strip .logo-item[aria-label="Danone"] img {
+      max-height: 68px;
+      max-width: 76px;
+    }
+
+    .logo-strip .logo-item[aria-label="Pineapple Beatbox"] img {
+      max-height: 66px;
+    }
+
+    .logo-strip .logo-text {
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #59616b;
+      white-space: nowrap;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width:640px) {
+      .logo-strip {
+        justify-content: center;
+        gap: 18px 22px;
+      }
+
+      .logo-strip .logo-item {
+        flex: 0 1 38%;
+        max-width: 150px;
+        height: 64px;
+      }
+
+      .logo-strip .logo-item img {
+        max-height: 48px;
+      }
+
+      .logo-strip .logo-item[aria-label="Danone"] img {
+        max-height: 56px;
+        max-width: 60px;
+      }
+    }
+  </style>
+
+
+  <style id="portfolio-requested-refinements">
+    /* Clean white surfaces requested for the hero, expertise and personal sections. */
+    .hero,
+    .expertise-section,
+    .personal-section {
+      background: #fff !important;
+    }
+
+    /* Three-logo viewport with a seamless, lightweight marquee. */
+    .logo-gallery-viewport {
+      --logo-gap: clamp(16px, 2.2vw, 30px);
+      width: 100%;
+      overflow: hidden;
+      container-type: inline-size;
+      position: relative;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .logo-strip.logo-track {
+      display: flex;
+      width: max-content;
+      align-items: stretch;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      gap: 0;
+      animation: logo-gallery-drift 34s linear infinite;
+      will-change: transform;
+    }
+
+    .logo-set {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: var(--logo-gap);
+      padding-right: var(--logo-gap);
+    }
+
+    .logo-strip.logo-track .logo-item {
+      flex: 0 0 calc(33.333cqi - var(--logo-gap));
+      width: calc(33.333cqi - var(--logo-gap));
+      min-width: 0;
+      max-width: none;
+      height: 82px;
+      text-decoration: none;
+    }
+
+    .logo-strip.logo-track .logo-item img {
+      max-width: 100%;
+      max-height: 58px;
+      transition: transform 220ms ease, opacity 220ms ease;
+      opacity: .78;
+    }
+
+    .logo-strip.logo-track .logo-item:hover img {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+
+    .logo-strip.logo-track .logo-item[aria-label="Danone"] img {
+      max-height: 68px;
+      max-width: 76px;
+    }
+
+    .logo-strip.logo-track .logo-item[aria-label="Pineapple Beatbox"] img {
+      max-height: 66px;
+    }
+
+    @keyframes logo-gallery-drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .logo-gallery-viewport:hover .logo-track,
+    .logo-gallery-viewport:focus-within .logo-track {
+      animation-play-state: paused;
+    }
+
+    /* Keep the four-part statement on one line at every viewport width. */
+    .expertise-equation {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(5px, 1.4vw, 18px);
+      width: 100%;
+      white-space: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .expertise-equation::-webkit-scrollbar { display: none; }
+    .expertise-equation span,
+    .expertise-equation b {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+    .expertise-equation span {
+      font-size: clamp(9px, 1.18vw, 14px);
+      letter-spacing: clamp(.035em, .12vw, .1em);
+    }
+    .expertise-equation b {
+      font-size: clamp(12px, 1.45vw, 18px);
+    }
+
+    @media (max-width: 640px) {
+      .logo-strip.logo-track .logo-item { height: 68px; }
+      .logo-strip.logo-track .logo-item img { max-height: 46px; }
+      .logo-strip.logo-track .logo-item[aria-label="Danone"] img { max-height: 54px; max-width: 58px; }
+      .logo-gallery-viewport { --logo-gap: 12px; }
+      .expertise-equation { justify-content: flex-start; }
+      .expertise-equation span { font-size: 10px; }
+      .expertise-equation b { font-size: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .logo-strip.logo-track { animation: none; transform: none; }
+      .logo-gallery-viewport { overflow-x: auto; }
+    }
+  </style>
+  <link href="assets/css/airy-modern-overrides.css" rel="stylesheet" />
+
+</head>
+
+<body>
+  <div class="page" id="top">
+    <nav aria-label="Navigation principale" class="site">
+      <div class="inner">
+        <a aria-label="Retour en haut — Maysa Aiman" class="site-name" href="#top">maysa<span>.</span></a>
+        <div class="links">
+          <a href="#contributions">Contributions</a>
+          <a href="#expertises">Expertises</a>
+          <a href="#parcours">Expériences</a>
+          <a href="#contact">Échangeons</a>
+        </div>
+        <a class="nav-cv" href="CV.html">Voir mon CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+    <header class="hero">
+      <div class="inner hero-grid">
+        <div class="portrait-wrap"><img alt="Portrait de Maysa Aiman" class="portrait"
+            src="assets/maysa-portrait.PNG" /></div>
+        <div class="hero-copy">
+          <div class="eyebrow">Transformation digitale · Adoption de l’IA · Conduite du changement</div>
+          <h1 class="name">Maysa Aiman</h1>
+          <div class="headline">Relier les enjeux business, la technologie et l’humain pour transformer les besoins en
+            usages concrets.</div>
+          <p class="hero-intro">Professionnelle du numérique et entrepreneure, j’ai plus de 15 ans d’expérience en
+            France, en Inde et en Égypte, à la croisée de la transformation digitale, de la gestion de produit et de la
+            création d’entreprise.</p>
+          <p class="hero-sub">Aujourd’hui, je souhaite mettre cette expérience au service du coaching et de la
+            formation, notamment dans l’adoption du numérique, la conduite du changement et l’expérimentation de
+            solutions IA. Mon approche associe transmission et mise en pratique.</p>
+          <div class="hero-actions">
+            <a class="btn filled" href="https://calendly.com/aimanmaysa/echange-avec-maysa" target="_blank"
+              rel="noopener">Échanger sur un projet <span aria-hidden="true">↗</span></a>
+            <a class="text-cta" href="#parcours">Découvrir mon parcours ↓</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section aria-label="Organisations et entreprises de mon parcours" class="organisations">
+      <div class="inner">
+        <div class="section-kicker">Un parcours construit dans des environnements variés</div></br>
+        <div class="logo-gallery-viewport" aria-label="Galerie des organisations et entreprises de mon parcours">
+          <div class="logo-strip logo-track">
+            <div class="logo-set">
+              <a class="logo-item" href="#parcours" aria-label="Microsoft"><img src="assets/logos/microsoft.webp"
+              alt="Microsoft" loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="Danone"><img src="assets/logos/danone.webp" alt="Danone"
+              loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="BangaloreHunts"><img src="assets/logos/bangalorehunts.webp"
+              alt="BangaloreHunts" loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="Pineapple Beatbox"><img
+              src="assets/logos/pineapple-beatbox.webp" alt="Pineapple Beatbox" loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="Pepperfry"><img src="assets/logos/pepperfry.webp"
+              alt="Pepperfry" loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="Biogen"><img src="assets/logos/biogen.webp" alt="Biogen"
+              loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="EverZest"><img src="assets/logos/everzest.webp"
+              alt="EverZest" loading="lazy"></a>
+            <a class="logo-item" href="#parcours" aria-label="TBC-World"><img src="assets/logos/tbc-world-group.webp"
+              alt="EverZest" loading="lazy"></a>
+            </div>
+            <div class="logo-set" aria-hidden="true">
+              <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/microsoft.webp"
+              alt="" loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/danone.webp" alt=""
+              loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/bangalorehunts.webp"
+              alt="" loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img
+              src="assets/logos/pineapple-beatbox.webp" alt="" loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/pepperfry.webp"
+              alt="" loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/biogen.webp" alt=""
+              loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/everzest.webp"
+              alt="" loading="lazy"></a>
+            <a tabindex="-1" class="logo-item" href="#parcours"><img src="assets/logos/tbc-world-group.webp"
+              alt="" loading="lazy"></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="contributions-section" id="contributions">
+      <div class="inner">
+        <div class="section-head split-head">
+          <div>
+            <div class="section-kicker">01 / Contributions</div>
+            <h2>Ce que je peux <em>faire avancer.</em></h2>
+          </div>
+          <p>J’aide les personnes et les organisations à comprendre les transformations numériques, développer leurs
+            compétences et faire évoluer concrètement leurs pratiques.</p>
+        </div>
+        <div class="contribution-list">
+          <article class="contribution-row">
+            <div class="contribution-no">01</div>
+            <div aria-hidden="true" class="contribution-symbol symbol-learn"><span></span><span></span><span></span>
+            </div>
+            <div class="contribution-text">
+              <h3>Formation, transmission &amp; adoption</h3>
+              <p>Rendre le numérique et l’IA compréhensibles et accessibles. Concevoir et animer des formations,
+                ateliers et sessions pratiques, en reliant les concepts aux situations professionnelles et aux besoins
+                des participants.</p>
+              <div class="contribution-keywords">Former · Transmettre</div>
+            </div>
+
+          </article>
+          <article class="contribution-row">
+            <div class="contribution-no">02</div>
+            <div aria-hidden="true" class="contribution-symbol symbol-change"><i></i><i></i><i></i><b></b></div>
+            <div class="contribution-text">
+              <h3>Transformation digitale &amp; conduite du changement</h3>
+              <p>Aider les organisations à faire évoluer leurs pratiques. Comprendre les besoins, faciliter la
+                collaboration, accompagner l’adoption des outils et relier les enjeux métiers aux solutions
+                technologiques.</p>
+              <div class="contribution-keywords">Comprendre · Structurer · Accompagner</div>
+            </div>
+
+          </article>
+          <article class="contribution-row contribution-row-featured">
+            <div class="contribution-no">03</div>
+            <div aria-hidden="true" class="contribution-symbol symbol-ai"><span>AI</span><i></i><i></i><i></i></div>
+            <div class="contribution-text">
+              <h3>IA appliquée &amp; expérimentation</h3>
+              <p>Partir des problèmes métiers pour identifier des cas d’usage pertinents, expérimenter des solutions et
+                prototyper des workflows. Une expérience concrète au stade prototype et pilote, avec une attention
+                portée à l’utilité et aux limites des outils.</p>
+              <div class="contribution-keywords">Explorer · Expérimenter · Adopter</div>
+            </div>
+
+          </article>
+          <article class="contribution-row">
+            <div class="contribution-no">04</div>
+            <div aria-hidden="true" class="contribution-symbol symbol-build"><span></span><span></span><span></span>
+            </div>
+            <div class="contribution-text">
+              <h3>Produit, entrepreneuriat &amp; projets</h3>
+              <p>Mobiliser l’expérience de la gestion de produit et de la création d’entreprise pour cadrer les besoins,
+                valider les opportunités, prioriser, tester et transformer les idées en réalisations concrètes.</p>
+              <div class="contribution-keywords">Valider · Développer · Faire grandir</div>
+            </div>
+
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="expertise-section" id="expertises">
+      <div class="inner">
+        <div class="section-head expertise-head">
+          <div>
+            <div class="section-kicker">02 / Expertises</div>
+            <h2>Un parcours à <em>plusieurs dimensions.</em></h2>
+          </div>
+          <div class="expertise-intro-copy">
+            <p>Une expérience transverse en entreprise, en startup, dans le conseil et l’entrepreneuriat, mise au
+              service de l’adoption numérique et de la transformation des pratiques.</p>
+            <div class="expertise-equation" aria-label="Business, humain, technologie, exécution">
+              <span>BUSINESS</span><b>↔</b><span>HUMAIN</span><b>↔</b><span>TECHNOLOGIE</span><b>→</b><span>EXÉCUTION</span>
+            </div>
+          </div>
+        </div>
+        <div class="expertise-map">
+          <article><span class="expertise-number">01</span>
+            <div class="expertise-glyph glyph-people"><i></i><i></i><i></i></div>
+            <h3>Adoption numérique &amp; conduite du changement</h3>
+            <p>Formation, facilitation, accompagnement des usages et évolution des pratiques.</p>
+          </article>
+          <article><span class="expertise-number">02</span>
+            <div class="expertise-glyph glyph-business"><i></i><i></i><i></i></div>
+            <h3>Gestion de produit &amp; projets numériques</h3>
+            <p>Discovery, recherche utilisateur, roadmap, expérimentation et Agile.</p>
+          </article>
+          <article><span class="expertise-number">03</span>
+            <div class="expertise-glyph glyph-product"><i></i><i></i><i></i></div>
+            <h3>IA appliquée &amp; automatisation</h3>
+            <p>Cas d’usage, IA générative, LLM, RAG, workflows et prototypage.</p>
+          </article>
+          <article><span class="expertise-number">04</span>
+            <div class="expertise-glyph glyph-ai"><span>AI</span><i></i><i></i></div>
+            <h3>Entrepreneuriat &amp; création d’activité</h3>
+            <p>Marché, validation, modèle économique, lancement et développement.</p>
+          </article>
+          <article><span class="expertise-number">05</span>
+            <div class="expertise-glyph glyph-ops"><i></i><i></i><i></i></div>
+            <h3>Stratégie business &amp; opérations</h3>
+            <p>Positionnement, go-to-market, B2B, pricing, budgets et processus.</p>
+          </article>
+          <article><span class="expertise-number">06</span>
+            <div class="expertise-glyph glyph-global"><i></i><i></i><i></i></div>
+            <h3>Leadership &amp; collaboration internationale</h3>
+            <p>Management, coordination, partenaires et environnements multiculturels.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="parcours">
+      <div class="inner">
+        <div class="section-kicker experience-kicker">03 / Expériences &amp; réalisations</div>
+        <h2 class="experience-title">Du terrain aux <em>transformations.</em></h2>
+        <p class="section-intro">Des expériences complémentaires qui fondent ma pratique : accompagner l’adoption du
+          numérique, concevoir des produits, créer des activités et expérimenter des solutions IA.</p>
+        <div class="experience-list">
+          <article class="experience-card">
+            <div class="experience-meta"><span>2010–2011</span><span>France &amp; international · Adoption
+                numérique</span></div>
+            <div class="experience-main">
+              <div class="experience-heading">
+                <h3>Danone — DSI</h3><span class="experience-type">Former &amp; accompagner le changement</span>
+              </div>
+              <p>Accompagnement de la transition vers le Web 2.0 et les outils collaboratifs. Préparation de supports de
+                formation, animation d’ateliers collectifs en France et à l’international, sessions individuelles auprès
+                de dirigeants et suivi de l’adoption des nouveaux usages.</p>
+              <div class="experience-proof"><strong>~300</strong> managers et directeurs concernés
+                <i></i><strong>Individuel &amp; collectif</strong> sessions et ateliers
+              </div>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-meta"><span>2016–2020</span><span>Inde · Entrepreneuriat</span></div>
+            <div class="experience-main">
+              <div class="experience-heading">
+                <h3>BangaloreHunts / Pineapple Beatbox</h3><span class="experience-type">Créer &amp; développer</span>
+              </div>
+              <p>Création et développement d’une activité de mobilier et décoration : validation de la demande,
+                showroom, e-commerce, sourcing, conception de collections, fabrication avec un partenaire et
+                développement B2B international.</p>
+              <div class="experience-proof"><strong>~3 000 m²</strong> d’espace de fabrication <i></i><strong>4 à
+                  6</strong> conteneurs expédiés par mois au pic de l’activité</div>
+              <a class="case-link" href="Case%20Studies/bangalorehunts.html">Découvrir cette expérience →</a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-meta"><span>2021–2023</span><span>Inde &amp; France · Produit digital</span></div>
+            <div class="experience-main">
+              <div class="experience-heading">
+                <h3>Pepperfry &amp; Biogen Digital Health</h3><span class="experience-type">Concevoir &amp;
+                  transformer</span>
+              </div>
+              <p>Chez Pepperfry, pilotage de l’expérience d’achat et mise en place d’une démarche de discovery. Chez
+                Biogen, développement produit de Physio.me, coordination des besoins patients et professionnels de santé
+                et préparation du déploiement sur cinq marchés.</p>
+              <div class="experience-proof"><strong>+12 %</strong> de conversion annuelle rapportée chez Pepperfry
+                <i></i><strong>105</strong> utilisateurs pilotes Physio.me
+              </div>
+              <a class="case-link" href="Case%20Studies/pepperfry.html">Voir Pepperfry →</a><a
+                class="case-link second-link" href="Case%20Studies/biogen-physio-me.html">Voir Biogen →</a>
+            </div>
+          </article>
+          <article class="experience-card">
+            <div class="experience-meta"><span>2023–2026</span><span>Égypte · Conseil &amp; IA</span></div>
+            <div class="experience-main">
+              <div class="experience-heading">
+                <h3>EverZest</h3><span class="experience-type">Explorer &amp; appliquer l’IA</span>
+              </div>
+              <p>Conseil digital auprès de petites entreprises et expérimentation de solutions augmentées par l’IA :
+                identification de cas d’usage, conception de prototypes, automatisation de workflows et exploration des
+                limites de ces outils en contexte réel.</p>
+              <div class="experience-proof"><strong>2</strong> prototypes IA <i></i><strong>8</strong> workflows
+                d’automatisation <i></i><strong>10 → 3–5 min</strong> lors de tests de qualification</div>
+              <a class="case-link" href="Case%20Studies/everzest.html">Découvrir EverZest →</a>
+            </div>
+          </article>
+        </div>
+        <div class="more-experience"><span>Et aussi : Microsoft / MSN Femmes · Toboc International · OnlyHers</span><a
+            href="#contact">Voir le parcours complet ↗</a></div>
+        <div class="resume-inline">
+          <div><span class="career-label">Le parcours complet</span>
+            <p>Retrouvez le détail de mes expériences, responsabilités, formations et compétences.</p>
+          </div><a download="" href="assets/CV.pdf">Télécharger le CV <b>↓</b></a>
+        </div>
+      </div>
+    </section>
+    <section class="method-section" id="approche">
+      <div class="inner">
+        <div class="section-head method-head">
+          <div>
+            <div class="section-kicker">04 / Mon approche</div>
+            <h2>Mon approche<br /><em>pragmatique et orientée résultats.</em></h2>
+          </div>
+          <p>Une méthode nourrie par le product management, l’entrepreneuriat et l’accompagnement de l’adoption
+            numérique.</p>
+        </div>
+        <div class="method-line">
+          <article><span>01</span>
+            <div class="method-icon icon-understand">⌕</div>
+            <h3>Comprendre</h3>
+            <p>Les besoins, le contexte, les contraintes et les personnes.</p>
+          </article>
+          <article><span>02</span>
+            <div class="method-icon icon-structure">↗</div>
+            <h3>Structurer</h3>
+            <p>Clarifier les objectifs, les priorités et les résultats attendus.</p>
+          </article>
+          <article><span>03</span>
+            <div class="method-icon icon-share">◎</div>
+            <h3>Transmettre</h3>
+            <p>Rendre les concepts accessibles et les relier au concret.</p>
+          </article>
+          <article><span>04</span>
+            <div class="method-icon icon-test">⌁</div>
+            <h3>Expérimenter</h3>
+            <p>Tester, recueillir les retours et ajuster les solutions.</p>
+          </article>
+          <article><span>05</span>
+            <div class="method-icon icon-measure">↗</div>
+            <h3>Mesurer</h3>
+            <p>Suivre les progrès et améliorer ce qui crée de la valeur.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="personal-section" id="apropos">
+
+      <div class="inner personal-inner">
+        <div class="personal-copy">
+          <figure class="personal-photo"><img
+              alt="Maysa au camp de base de l’Everest, entourée des sommets de l’Himalaya"
+              src="assets/everest-base-camp.jpg" />
+            <figcaption>EVEREST BASE CAMP · NÉPAL · 2023</figcaption>
+          </figure>
+          <div class="section-kicker">05 / Au-delà du parcours professionnel</div>
+          <h2>Apprendre, explorer,<br /><em>comprendre le monde.</em></h2>
+          <p>La curiosité ne s’arrête pas au travail. J’aime découvrir de nouveaux endroits, marcher en pleine nature,
+            jardiner et comprendre comment les choses fonctionnent. Atteindre le camp de base de l’Everest reste une
+            expérience marquante, entre effort, humilité et émerveillement face aux grands espaces.</p>
+          <p>La technologie fait aussi partie de mon quotidien : j’aime tester de nouveaux outils, explorer les
+            possibilités de l’intelligence artificielle et chercher comment les rendre utiles, bien au-delà de mes
+            missions professionnelles.</p>
+          <div class="personal-interests"><span>Randonnée &amp; grands
+              espaces</span><i></i><span>Jardinage</span><i></i><span>Technologie &amp; IA</span><i></i><span>Voyages
+              &amp; cultures</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="articles-section" id="articles">
+      <div class="inner articles-inner">
+        <div>
+          <div class="section-kicker">À lire / Réflexions de terrain</div>
+          <h2>Quelques idées<br /><em>à partager.</em></h2>
+        </div>
+        <div class="article-links">
+          <a href="posts/manufacturing-discovery.html"><span>01</span>
+            <div><small>Entrepreneuriat · Produit</small><strong>Ce que la création d’une activité industrielle m’a
+                appris sur la discovery</strong></div><b>↗</b>
+          </a>
+          <a href="posts/ecommerce-journeys.html"><span>02</span>
+            <div><small>E-commerce · Expérience utilisateur</small><strong>Ce que l’e-commerce m’a appris sur les
+                parcours utilisateurs complexes</strong></div><b>↗</b>
+          </a>
+          <a href="posts/ai-adoption-product-problem.html"><span>03</span>
+            <div><small>IA · Adoption</small><strong>Pourquoi l’adoption de l’IA est aussi un sujet de produit</strong>
+            </div><b>↗</b>
+          </a>
+          <a class="all-articles" href="posts/index.html">Tous les articles <b>→</b></a>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section" id="contact">
+      <div class="inner">
+        <div class="contact-topline"><span class="section-kicker">06 / Contact</span></div>
+        <div class="contact-panel">
+          <div class="contact-main">
+            <h2>Et si nous faisions<br /><em>avancer les choses ?</em></h2>
+            <p>Vous avez un projet, un programme ou un besoin à explorer ? Parlons de vos enjeux en matière de
+              formation, d’accompagnement, de transformation numérique ou d’usages de l’IA.</p>
+            <a class="btn contact-booking" data-booking-placeholder="true"
+              href="https://calendly.com/aimanmaysa/echange-avec-maysa">Prendre
+              rendez-vous <span>↗</span></a>
+          </div>
+          <div class="contact-side">
+            <div class="contact-detail"><span class="label">Langues</span>
+              <p>Français · Anglais · Espagnol<br />Arabe (dialectes marocain et égyptien) · Hindi</p>
+            </div>
+            <div class="contact-detail"><span class="label">Me contacter directement</span>
+              <div aria-label="Liens de contact" class="contact-actions">
+                <a aria-label="LinkedIn" class="social-link" href="https://www.linkedin.com/in/maysa-aiman-a76a0314/"
+                  rel="noopener" target="_blank" title="LinkedIn"><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path d="M5 9v10M5 5.5v.1M10 19v-5.5a3 3 0 0 1 6 0V19M10 9v10"></path>
+                    <circle cx="5" cy="5.5" r="1"></circle>
+                  </svg></a>
+                <a aria-label="WhatsApp" class="social-link whatsapp" href="https://wa.me/33766796687" rel="noopener"
+                  target="_blank" title="WhatsApp"><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"></path>
+                    <path
+                      d="M9 8.5c.4 2.3 2.2 4.1 4.5 4.6l1.1-1 2 1c-.2 1.2-1.1 2-2.4 2-3.7-.3-6.8-3.4-7.1-7.1 0-1.3.8-2.2 2-2.4l1 2-1.1.9Z">
+                    </path>
+                  </svg></a>
+                <a aria-label="Créer une invitation Google Agenda" class="social-link meet"
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Meet%20with%20Maysa%20Aiman&amp;add=aimanmaysa%40gmail.com&amp;details=Introductory%20conversation%20with%20Maysa%20Aiman"
+                  rel="noopener" target="_blank" title="Google Agenda"><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <rect height="12" rx="2" width="13" x="3" y="6"></rect>
+                    <path d="m16 10 5-3v10l-5-3z"></path>
+                    <path d="M7 10h5"></path>
+                  </svg></a>
+                <a aria-label="Email" class="social-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=aimanmaysa%40gmail.com" rel="noopener"
+                  target="_blank" title="Email"><svg aria-hidden="true" viewbox="0 0 24 24">
+                    <rect height="14" rx="2" width="18" x="3" y="5"></rect>
+                    <path d="m4 7 8 6 8-6"></path>
+                  </svg></a>
+              </div>
+              <div class="contact-detail contact-location-detail"><span class="label">Localisation &amp;
+                  disponibilité</span>
+                <p>Basée à Paris, France · Ouverte aux collaborations à distance</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+    <footer class="footer">
+      <div class="inner footer-inner"><span>Maysa Aiman · Transformation digitale · Adoption de l’IA · Conduite du
+          changement</span><a href="https://calendly.com/aimanmaysa/echange-avec-maysa" target="_blank"
+          rel="noopener">Prendre rendez-vous ↗</a></div>
+    </footer>
+  </div>
+
+
+
+  <script>
+    (() => {
+      const nav = document.querySelector("nav.site");
+      if (!nav) return;
+
+      const links = Array.from(nav.querySelectorAll('.links a[href^="#"]'));
+      const sections = links
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      const updateNavState = () => {
+        nav.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+
+      updateNavState();
+      window.addEventListener("scroll", updateNavState, { passive: true });
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+          if (!visible) return;
+
+          links.forEach(link => {
+            const active = link.getAttribute("href") === "#" + visible.target.id;
+            if (active) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }, {
+          rootMargin: "-22% 0px -62% 0px",
+          threshold: [0, 0.1, 0.25, 0.5]
+        });
+
+        sections.forEach(section => observer.observe(section));
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
